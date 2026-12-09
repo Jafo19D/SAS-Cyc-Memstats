@@ -1,0 +1,144 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock inputs: the usage table from the earlier step and the price_index lookup
+4             (originally pulled over ODBC). Same column names as the original. */
+5          %let y=26;
+6          %let m=01;
+7          data u_&y.&m.;
+8            do acct_num=1 to 6;
+9              price_in=100*(1+mod(acct_num,4)); output;
+10           end;
+11         run;
+NOTE: DATA WORK.U_2601
+
+
+NOTE: The data set WORK.U_2601 has 6 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+12         data price_index;
+13           input price_in pindex $30.;
+14           datalines;
+19         ;
+20         run;
+NOTE: DATA WORK.PRICE_INDEX
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.PRICE_INDEX has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+21
+22         proc sort data=u_&y.&m.;
+23           by price_in;
+24         run;
+NOTE: PROC SORT data=WORK.U_2601
+
+NOTE: There were 6 observations read from the data set WORK.U_2601.
+NOTE: The data set WORK.U_2601 has 6 observations and 2 variables.
+NOTE: PROC SORT statement used.
+25
+26         proc sort nodupkey data=price_index;
+27           by  price_in;
+28         run;
+NOTE: PROC SORT data=WORK.PRICE_INDEX
+
+NOTE: There were 4 observations read from the data set WORK.PRICE_INDEX.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PRICE_INDEX has 3 observations and 2 variables.
+NOTE: PROC SORT statement used.
+29
+30         proc print data=price_index;
+31         run;
+NOTE: PROC PRINT data=WORK.PRICE_INDEX
+
+
+NOTE: There were 3 observations read from the data set WORK.PRICE_INDEX.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33
+34         data u_&y.&m.;
+35           merge u_&y.&m.(in=a) price_index(in=b);
+36           by price_in;
+37           if a;
+38
+39           if a and not b then pindex='Other';
+40
+41           pindex2=pindex;
+42         run;
+NOTE: DATA WORK.U_2601
+
+
+NOTE: There were 6 observations read from the data set WORK.U_2601.
+NOTE: There were 3 observations read from the data set WORK.PRICE_INDEX.
+NOTE: The data set WORK.U_2601 has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43
+44         proc freq data=u_&y.&m.;
+45           tables pindex pindex2;
+46         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+47
+48
+49
+50         data u_&y.&m.;
+51           merge u_&y.&m.(in=a) price_index(in=b);
+52           by price_in;
+53
+54
+55           if a and not b then pindex='Other';
+56
+57           pindex2=pindex;
+58
+59           if a;
+60
+61           if pindex not in ('5hr/\980/Std','Unltd/\1980/Std','1hr/\280/Std','Unltd/\980/Prov','5hr/\480/Prv',
+62                             '15/\1900/Std','ADSL type1 4150','12hr/\1480/Std','UUP 1year','Unlimited/\ 1039/ Ac',
+63         					'ADSL type 1 3480','Komi Komi 10 Hours','Komi Komi 3 Hours',"Flets ADSL 1980",
+64         					"Flets ADSL 1650",'ADSL 12M type1 4150', "Flets 3M free 1980","All-in-one ADSL 12M ",
+65         					"Standard ADSL 12M ka","B Flet's Plan","Flet's ADSL Plan","All-in-one ADSL 24M"
+66         					"ADSL 12M type2 5900","ADSL type2 5900","Flet's ADSL Plan Kar","Flet's ADSL Plan 1650",
+67         					"Flet's ADSL Plan 165", "Flets Campaign", "B Flets Plan Kari","All-in-one ADSL 40M",
+68         					"All-in-one ADSL 8M T","Std Unlimited Plan 2","Prov 5hr Plan 504yen","Prov Unlimited Plan",
+69                             "Gakuwari Plan 1040ye","Komi Komi 10hr Plan","Komi Komi 3hr Plan 1","Nenwari Plan 1871yen",
+70                             "Std 12hr Plan 1554ye","Std 1hr Plan 294yen","Std 5hr Plan 1029yen","UUP Berlitz")
+71                             then pindex='Other';
+72
+73           if index(upcase(pindex2),'STANDARD ADSL 12M') > 0 then pindex='Standard ADSL 12M';
+74           else if index(upcase(pindex2),'STANDARD ADSL 24M') > 0 then pindex='Standard ADSL 24M';
+75           else if index(upcase(pindex2),'STANDARD ADSL 40M') > 0 then pindex='Standard ADSL 40M';
+76           else if index(upcase(pindex2),"B FLETS'S") > 0 then pindex="B Flets";
+77           else if index(upcase(pindex2),"B FLET'S") > 0 then pindex="B Flets";
+78           else if index(upcase(pindex2),"B FLETS") > 0 then pindex="B Flets";
+79         run;
+NOTE: DATA WORK.U_2601
+
+
+NOTE: There were 6 observations read from the data set WORK.U_2601.
+NOTE: There were 3 observations read from the data set WORK.PRICE_INDEX.
+NOTE: The data set WORK.U_2601 has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+80
+81         proc sort data=u_&y.&m.;
+82           by acct_num;
+83         run;
+NOTE: PROC SORT data=WORK.U_2601
+
+NOTE: There were 6 observations read from the data set WORK.U_2601.
+NOTE: The data set WORK.U_2601 has 6 observations and 4 variables.
+NOTE: PROC SORT statement used.
+84
+85         proc freq data=u_&y.&m.;
+86           tables pindex pindex2;
+87         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

@@ -1,0 +1,101 @@
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     1
+
+             c  s             y       s                              c                   c          m   r
+             y  e      p      r       e                           c  a          r     b  k  c       o   e
+             c  r      r      m    a  s    t           b          a  n          e  a  i  g  o  c    n   s    t    u  s
+        a    l  v  b   i      o    c  s    o           u          n  _          a  n  l  s  m  r    t   u    o    s  u
+        c    e  i  u   c      _    c  i    t           s          d  c          c  n  l  r  m  e    h   b    t    g  r
+   O    c    n  c  s   i      n    e  o    s           _          a  o          t  f  a  c  s  d    f   m    c    c  c
+   b    n    u  e  i   d      u    s  n    e           d          t  d          d  e  d  n  u  i    e   i    n    n  r
+   s    o    m  _  d   x      m    s  s    c           t          e  e          t  e  j  t  r  t    e   t    t    t  e
+
+   1  1001  22  2  6  300  202601  2  3  2801  05OCT2014          .             .  0  1  0  1  0   980  0   981  10  0
+   2  1001  22  2  6  300  202601  2  6  4601  06OCT2014          .             .  0  2  0  1  0  1960  0  1961  20  0
+   3  1002  23  2  6  100  202601  2  3  2802  05OCT2014          .             .  0  1  0  1  0   980  0   981  10  0
+   4  1002  23  2  6  100  202601  2  6  4602  06OCT2014          .             .  0  2  0  1  0  1960  0  1961  20  0
+   5  1003  24  2  6  200  202601  2  3  2803  05OCT2014          .             .  0  1  0  1  0   980  0   981  10  0
+   6  1003  24  2  6  200  202601  2  6  4603  06OCT2014          .             .  0  2  0  1  0  1960  0  1961  20  0
+   7  1004  25  2  6  300  202601  2  3  2804  05OCT2014          .             .  0  1  0  1  0   980  0   981  10  0
+   8  1004  25  2  6  300  202601  2  6  4604  06OCT2014          .             .  0  2  0  1  0  1960  0  1961  20  0
+   9  1005  26  2  6  100  202601  2  3  2805  05OCT2014          .             .  0  1  0  1  0   980  0   981  10  0
+  10  1005  26  2  6  100  202601  2  6  4605  06OCT2014          .             .  0  2  0  1  0  1960  0  1961  20  0
+
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        IN1.CYV32601           Observations          12
+                          Member Type          DATA                   Variables             23
+                          Engine               PARQUET                Indexes               0
+                          Created              12/09/2026 08:52:51    Deleted Observations  0
+                          Last Modified        12/09/2026 08:52:51    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_173af735bc41441ba13be42214e5f5e1/work/a0471b52-e3ac-4976-aa52-75b637669866/cyv32601.parqu
+                   et
+Release Created    1.5.137
+Host Created       LINUX
+Inode Number       15532332
+Access Permission  rw-r--r--
+File Size (bytes)  14668
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable    Type    Len    Format
+
+                                         7    access      Num       8
+                                         1    accno       Num       8
+                                        14    annfee      Num       8
+                                        15    billadj     Num       8
+                                         4    busid       Num       8
+                                        10    bus_dt      Num       8    DATE9.
+                                        11    candate     Num       8    DATE9.
+                                        12    can_code    Char      2
+                                        16    ckgsrcnt    Num       8
+                                        17    commsur     Num       8
+                                        18    credit      Num       8
+                                         2    cyclenum    Num       8
+                                        19    monthfee    Num       8
+                                         5    pricidx     Num       8
+                                        13    reactdt     Num       8    DATE9.
+                                        20    resubmit    Num       8
+                                         3    service_    Num       8
+                                         8    sessions    Num       8
+                                        23    surcre      Num       8
+                                        21    totcnt      Num       8
+                                         9    totsec      Num       8
+                                        22    usgcnt      Num       8
+                                         6    yrmo_num    Num       8
+
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     3
+
+                                                                                                           s
+                                                                                                           u
+                                                                                                           r
+                                                                               c          m   r            c
+                                                                            b  h  c       o   e            h
+                                                                            i  e  o  c    n   s            a
+                                                                            l  c  m  r    t   u    t    u  r
+                                                                            l  k  m  e    h   b    o    s  g
+       a       s      p      y                             c                a  s  s  d    f   m    t    a  e        s
+       c       e      r      r                          c  a          r  a  d  u  u  i    e   i    a    g  _    t   e
+       c       r      i      m    a          b          a  n          e  n  j  r  r  t    e   t    l    e  c    o   s
+       t    c  v  b   c      o    c          u          n  _          a  n  _  _  _  _    _   _    _    _  r    t   s
+       _    y  i  u   e      _    c          s          d  c          c  _  c  c  c  c    c   c    c    c  e    _   i
+  O    n    c  c  s   _      n    e          _          a  o          t  f  e  e  e  e    e   e    e    e  d    s   o
+  b    u    l  e  i   i      u    s          d          t  d          d  e  n  n  n  n    n   n    n    n  i    e   n
+  s    m    e  _  d   n      m    s          t          e  e          t  e  t  t  t  t    t   t    t    t  t    c   s
+
+  1  1001  22  2  6  300  202601  2  06OCT2014          .             .  0  3  0  2  0  2940  0  2942  30  0  7402  9
+  2  1002  23  2  6  100  202601  2  06OCT2014          .             .  0  3  0  2  0  2940  0  2942  30  0  7404  9
+  3  1003  24  2  6  200  202601  2  06OCT2014          .             .  0  3  0  2  0  2940  0  2942  30  0  7406  9
+  4  1004  25  2  6  300  202601  2  06OCT2014          .             .  0  3  0  2  0  2940  0  2942  30  0  7408  9
+  5  1005  26  2  6  100  202601  2  06OCT2014          .             .  0  3  0  2  0  2940  0  2942  30  0  7410  9
+

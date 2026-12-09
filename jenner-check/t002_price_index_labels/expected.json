@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-09T08:53:03.966733Z",
+  "_captured_run_id": "r_950284e17d1e4f188f2e246d9f2657af",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.U_2601 has 6 observations and 2 variables.",
+    "NOTE: The data set WORK.PRICE_INDEX has 4 observations and 2 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.U_2601."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

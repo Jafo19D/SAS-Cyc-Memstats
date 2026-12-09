@@ -1,0 +1,47 @@
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     1
+
+                                               price_
+                                        Obs      in      pindex
+
+                                         1       100     Standard ADSL 12M type1
+                                         2       200     Flet's ADSL Plan
+                                         3       300     5hr/\980/Std
+
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                          Cumulative    Cumulative
+                      pindex                     Frequency     Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      5hr/\980/Std                      2       33.33             2        33.33
+                      Flet's ADSL Plan                  2       33.33             4        66.67
+                      Other                             1       16.67             5        83.33
+                      Standard ADSL 12M type1           1       16.67             6       100.00
+
+                                                                          Cumulative    Cumulative
+                      pindex2                    Frequency     Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      5hr/\980/Std                      2       33.33             2        33.33
+                      Flet's ADSL Plan                  2       33.33             4        66.67
+                      Other                             1       16.67             5        83.33
+                      Standard ADSL 12M type1           1       16.67             6       100.00
+                                                   The Jenner System             08:52 Wednesday, December 9, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         pindex               Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         5hr/\980/Std                2       33.33             2        33.33
+                         Flet's ADSL Plan            2       33.33             4        66.67
+                         Other                       1       16.67             5        83.33
+                         Standard ADSL 12M           1       16.67             6       100.00
+
+                                                                          Cumulative    Cumulative
+                      pindex2                    Frequency     Percent     Frequency      Percent
+                      ----------------------------------------------------------------------------
+                      5hr/\980/Std                      2       33.33             2        33.33
+                      Flet's ADSL Plan                  2       33.33             4        66.67
+                      Other                             1       16.67             5        83.33
+                      Standard ADSL 12M type1           1       16.67             6       100.00

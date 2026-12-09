@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_price_index_labels",
+  "source_file": "cyc_memstats.sas",
+  "source_blob_sha": "4d90920ffc7124283bf2bc13e25eb8231f73ed9b",
+  "source_commit": "01f1550dd41005c27e13858baae1b2c1445d2190",
+  "notes": "Lines 77-142 (price-index merge and pindex relabelling) run unchanged; the ODBC price_index pull is replaced by a small inline table."
+}

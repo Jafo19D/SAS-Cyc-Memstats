@@ -1,0 +1,116 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock monthly NPV file in1.cyv3 + the macro variables the original expects */
+4          %let y=26;
+5          %let m=01;
+6          libname in1 "%sysfunc(pathname(work))";
+NOTE: Library IN1 assigned path=/tmp/work/r_173af735bc41441ba13be42214e5f5e1/work/a0471b52-e3ac-4976-aa52-75b637669866.
+7          data in1.cyv3&y.&m.;
+8            length accno 8 cyclenum 8 service_ 8 busid 8 pricidx 8 yrmo_num 8 access 8 sessions 8 totsec 8
+9                   bus_dt 8 candate 8 can_code $2 reactdt 8
+10                  annfee billadj ckgsrcnt commsur credit monthfee resubmit totcnt usgcnt surcre 8;
+11           format bus_dt candate reactdt date9.;
+12           do accno=1001 to 1006;
+13             do access=2;
+14               do k=1 to 2;
+15                 cyclenum=mod(accno,28)+1; service_=2; busid=6;
+16                 pricidx=100+mod(accno,3)*100; if accno=1006 then pricidx=400;
+17                 yrmo_num=202601; sessions=k*3; totsec=k*1800+accno;
+18                 bus_dt=20000+k; candate=.; can_code=''; reactdt=.;
+19                 annfee=0; billadj=k; ckgsrcnt=0; commsur=1; credit=0; monthfee=980*k;
+20                 resubmit=0; totcnt=980*k+1; usgcnt=k*10; surcre=0;
+21                 output;
+22               end;
+23             end;
+24           end;
+25           drop k;
+26         run;
+NOTE: DATA IN1.CYV32601
+
+
+NOTE: The data set IN1.CYV32601 has 12 observations and 23 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27
+28         /* ---- cyc_memstats.sas, lines 6-60, unchanged ---- */
+29         proc print data=in1.cyv3&y.&m. (obs=10);
+30         run;
+NOTE: PROC PRINT data=IN1.CYV32601
+
+
+NOTE: There were 10 observations read from the data set IN1.CYV32601.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         proc contents data=in1.cyv3&y.&m.;
+33         run;
+NOTE: PROC CONTENTS data=IN1.CYV32601
+
+34
+35
+36         data u_&y.&m.(drop=annfee billadj ckgsrcnt commsur credit monthfee resubmit totcnt usgcnt surcre
+37                            t_sess tsec );
+38           set in1.cyv3&y.&m. (rename=(accno=acct_num pricidx=price_in cyclenum=cycle totsec=tsec sessions=t_sess)
+39                                keep=accno cyclenum  service_ busid PRICIDX YRMO_NUM access sessions totsec
+40         					   bus_dt CANDATE CAN_CODE REACTDT
+41         					   annfee billadj ckgsrcnt commsur credit monthfee resubmit totcnt usgcnt surcre);
+42
+43           if busid=6 and service_=2 and access=2;
+44
+45           if price_in=400 then delete;
+46
+47
+48           by acct_num access bus_dt;
+49           retain  ;
+50           if first.access then do;
+51               ann_fee=0;
+52               billadj_cent=0;
+53         	  checksur_cent=0;
+54         	  commsur_cent=0;
+55               credit_cent=0;
+56               monthfee_cent=0;
+57         	  resubmit_cent=0;
+58               total_cent=0;
+59         	  usage_cent=0;
+60               surcharge_credit=0;
+61               tot_sec=0;
+62               sessions=0;
+63           end;
+64
+65           ann_fee+annfee;
+66           billadj_cent+billadj;
+67           checksur_cent+ckgsrcnt;
+68           commsur_cent+commsur;
+69           credit_cent+credit;
+70           monthfee_cent+monthfee;
+71           resubmit_cent+resubmit;
+72           total_cent+totcnt;
+73           usage_cent+usgcnt;
+74           surcharge_credit+surcre;
+75           tot_sec+tsec;
+76           sessions+t_sess;
+77
+78           if last.access;
+79
+80         run;
+NOTE: DATA WORK.U_2601
+
+
+NOTE: There were 12 observations read from the data set IN1.CYV32601.
+NOTE: The data set WORK.U_2601 has 5 observations and 23 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81
+82         proc print data=u_&y.&m. (obs=10);
+83         run;
+NOTE: PROC PRINT data=WORK.U_2601
+
+
+NOTE: There were 5 observations read from the data set WORK.U_2601.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
